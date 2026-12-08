@@ -15,14 +15,12 @@ function stone(ctx: Ctx, x: number, y: number, rx: number, ry: number, rot: numb
   ctx.fillStyle = shade;
   ctx.fill();
 
-  // Tiny specular glint on the lit side.
   ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
   ctx.beginPath();
   ctx.arc(x - rx * 0.35, y - ry * 0.4, Math.max(0.25, rx * 0.22), 0, Math.PI * 2);
   ctx.fill();
 }
 
-/** Small pebbles, often in loose clusters of two or three. */
 export const pebblePainter: PlantPainter<"pebble"> = {
   kind: "pebble",
   layer: 0,

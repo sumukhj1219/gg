@@ -3,7 +3,6 @@ import { ellipse, softShadow, TAU } from "../../canvas-utils";
 import { flowerColors, leafColors, light } from "../../palette";
 import type { PlantPainter } from "../../types";
 
-/** Small domed bush built from overlapping leaves, lit from the top-left. */
 export const shrubPainter: PlantPainter<"shrub"> = {
   kind: "shrub",
   layer: 4,
@@ -38,7 +37,6 @@ export const shrubPainter: PlantPainter<"shrub"> = {
         ctx.fill();
       }
 
-      // Some bushes carry tiny blossoms.
       if (rand() < 0.45) {
         ctx.fillStyle = flowerColors.white.petal;
         for (let i = 0; i < 6; i++) {

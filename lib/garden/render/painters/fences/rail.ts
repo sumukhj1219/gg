@@ -4,7 +4,6 @@ import type { FencePainter } from "./types";
 
 const WOOD = { rail: "#7a5534", railLight: "#a77d51", post: "#5e4029", postTop: "#9b7249", grain: "#4a3220" };
 
-/** Rustic post-and-rail: chunky posts, crooked rails, missing sections. */
 export const railFencePainter: FencePainter = {
   style: "rail",
   paint(ctx, fences) {
@@ -13,7 +12,7 @@ export const railFencePainter: FencePainter = {
       const rand = createRandom(fence.seed);
       const { posts, gaps } = fence;
       const bends = posts.map(() => range(rand, -0.9, 0.9));
-      const broken = posts.map(() => rand() < 0.08); // half-length stub
+      const broken = posts.map(() => rand() < 0.08);
 
       const rails = (dx: number, dy: number, color: string, width: number) => {
         ctx.strokeStyle = color;

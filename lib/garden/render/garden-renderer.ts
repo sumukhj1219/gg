@@ -11,12 +11,10 @@ export interface RendererConfig {
   mask: ScenePainter;
 }
 
-/** How far a plant's pixels (incl. shadow) can reach from its anchor. */
 function reach(plant: Plant) {
   return plant.kind === "moss" ? plant.radius * 1.4 + 3 : 22;
 }
 
-/** Yields to the browser so a long build never blocks animations or input. */
 function yieldToMain(): Promise<void> {
   const scheduler = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
   if (scheduler?.yield) return scheduler.yield();
@@ -27,28 +25,16 @@ function yieldToMain(): Promise<void> {
   });
 }
 
-/** Main-thread time a build may take before yielding (ms). */
 const FRAME_BUDGET = 6;
 
-/**
- * Renders a scene into reusable layers: static ground, one sprite per
- * calendar cell, structures (fences), a lighting overlay and the
- * feathered edge mask.
- * Animation then only composites bitmaps instead of repainting plants.
- */
 export class GardenRenderer {
   constructor(private readonly config: RendererConfig) {}
 
-  /** Builds all layers in one go. */
   build(scene: GardenScene, ratio: number): GardenLayers {
     const steps = this.steps(scene, ratio);
     for (let step = steps.next(); ; step = steps.next()) if (step.done) return step.value;
   }
 
-  /**
-   * Builds the layers in small slices between frames, so page animations
-   * stay smooth. Resolves `null` if aborted.
-   */
   async buildAsync(scene: GardenScene, ratio: number, signal: AbortSignal): Promise<GardenLayers | null> {
     const steps = this.steps(scene, ratio);
     let sliceStart = performance.now();
@@ -63,7 +49,6 @@ export class GardenRenderer {
     }
   }
 
-  /** The build as small units of work; yields between units. */
   private *steps(scene: GardenScene, ratio: number): Generator<void, GardenLayers> {
     const { width, height } = scene.geometry.canvas;
     function* paintLayer(painters: readonly ScenePainter[]) {

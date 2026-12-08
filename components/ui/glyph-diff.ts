@@ -4,11 +4,6 @@ export interface Glyph {
   exiting: boolean;
 }
 
-/**
- * Reconciles rendered glyphs with a new input value. Unchanged characters
- * keep their identity (no re-animation), new ones are appended as entering,
- * and removed ones stay in place flagged `exiting` so they can fade out.
- */
 export function diffGlyphs(glyphs: readonly Glyph[], next: string, nextId: () => number): Glyph[] {
   const live = glyphs.filter((g) => !g.exiting);
 
@@ -29,7 +24,6 @@ export function diffGlyphs(glyphs: readonly Glyph[], next: string, nextId: () =>
     exiting: false,
   }));
 
-  // New characters go right after the last kept glyph before the edit.
   const anchor = prefix > 0 ? live[prefix - 1] : undefined;
   const result: Glyph[] = anchor ? [] : [...inserted];
   for (const glyph of glyphs) {

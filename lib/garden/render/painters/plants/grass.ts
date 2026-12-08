@@ -19,7 +19,6 @@ function blade(ctx: Ctx, x: number, y: number, angle: number, length: number, wi
   ctx.closePath();
 }
 
-/** Grass tufts seen from above: tapered blades fanning out from a crown. */
 export const grassPainter: PlantPainter<"grass"> = {
   kind: "grass",
   layer: 3,
@@ -44,7 +43,6 @@ export const grassPainter: PlantPainter<"grass"> = {
         ctx.fill();
       }
 
-      // Shorter blades sit lower in the tuft, so they're darker and drawn first.
       shapes.sort((a, b) => a.length - b.length);
       for (const s of shapes) {
         const facing = Math.cos(s.angle) * light.dx + Math.sin(s.angle) * light.dy;

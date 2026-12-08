@@ -1,7 +1,6 @@
 import type { Plant, PlantKind } from "../../types";
 import type { AnyPlantPainter, Ctx, PlantsPainter } from "../types";
 
-/** Groups plants by kind and hands each group to its registered painter. */
 export class PlantLayerPainter implements PlantsPainter {
   private readonly painters: AnyPlantPainter[];
 

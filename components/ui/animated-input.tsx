@@ -6,16 +6,9 @@ import { diffGlyphs, type Glyph } from "./glyph-diff";
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "defaultValue"> & {
   value: string;
   onValueChange: (value: string) => void;
-  /** Static text shown before the value, e.g. "@". */
   prefix?: string;
 };
 
-/**
- * A native input whose text is drawn by an overlay, so every character can
- * blur in as it's typed and blur out as it's erased. The real input stays
- * underneath (transparent text, visible caret) for focus, selection,
- * autofill and accessibility.
- */
 export function AnimatedInput({ value, onValueChange, prefix, className = "", ...props }: Props) {
   const [glyphs, setGlyphs] = useState<Glyph[]>([]);
   const [scroll, setScroll] = useState(0);

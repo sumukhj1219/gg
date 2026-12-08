@@ -7,11 +7,8 @@ import { sinkTotal } from "@/lib/garden/animation/timing";
 import type { GardenResult } from "@/lib/garden/garden-result";
 
 interface GardenTransition {
-  /** Latest loaded garden, or null to use the server-rendered one. */
   result: GardenResult | null;
-  /** True while a new garden is loading (the current one sinks). */
   isPending: boolean;
-  /** Increments per completed load, to replay entrance effects. */
   loadId: number;
   load: (username: string) => void;
 }
@@ -32,10 +29,6 @@ function urlFor(username: string) {
   return name ? `/?${new URLSearchParams({ [siteConfig.usernameParam]: name })}` : "/";
 }
 
-/**
- * Loads gardens in place (Server Action + history), so the garden on
- * screen can animate out and the next one in, instead of a page swap.
- */
 export function GardenTransitionProvider({ children }: { children: ReactNode }) {
   const [result, setResult] = useState<GardenResult | null>(null);
   const [isPending, setPending] = useState(false);
@@ -47,12 +40,11 @@ export function GardenTransitionProvider({ children }: { children: ReactNode }) 
     setPending(true);
     if (push) window.history.pushState(null, "", urlFor(username));
 
-    // Let the current plants finish sinking even when the data is cached.
     const [next] = await Promise.all([
       loadGarden(username).catch((): GardenResult => ({ status: "error", username })),
       wait(sinkTotal),
     ]);
-    if (id !== latest.current) return; // a newer request won
+    if (id !== latest.current) return;
 
     setResult(next);
     setLoadId((n) => n + 1);

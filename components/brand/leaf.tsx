@@ -1,4 +1,3 @@
-/** Small leaf used as the dot of the "i" in the wordmark. Origin is the stem. */
 export function Leaf({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 20 30" className={className} aria-hidden>

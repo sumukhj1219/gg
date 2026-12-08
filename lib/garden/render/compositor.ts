@@ -1,23 +1,16 @@
 import type { Ctx, GardenLayers, Sprite } from "./types";
 
-/** How a sprite appears in one frame. `null` hides it. */
 export interface SpriteFrame {
   scale: number;
   alpha: number;
-  /** Vertical offset in CSS px (sinking). */
   dy?: number;
 }
 
-/** Draws a sprite at full size into a layer-sized canvas (for caching). */
 export function stampSprite(ctx: Ctx, sprite: Sprite, ratio: number) {
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.drawImage(sprite.canvas, sprite.x, sprite.y, sprite.width, sprite.height);
 }
 
-/**
- * Draws one frame: ground, settled plants (`baked`, one bitmap), animated
- * sprites, structures, lighting, then the soft edge.
- */
 export function composeFrame(
   ctx: Ctx,
   layers: GardenLayers,

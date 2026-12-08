@@ -16,11 +16,6 @@ const messages: Record<Exclude<GardenResult["status"], "ok">, (username: string)
   error: () => ({ title: "The soil is resting", detail: "Couldn't reach GitHub. Try again shortly." }),
 };
 
-/**
- * Shows the server-rendered garden, then whatever the user loads next.
- * Missing gardens keep the same canvas with bare soil, so the old plants
- * sink away and the message is written on the ground.
- */
 export function GardenExplorer({ initial }: { initial: GardenResult }) {
   const { result: loaded, isPending: pending, loadId } = useGardenTransition();
   const result = loaded ?? initial;

@@ -16,16 +16,11 @@ function toLevel(value: string | undefined): ContributionLevel {
   return (n >= 0 && n <= 4 ? Math.floor(n) : 0) as ContributionLevel;
 }
 
-/** "3 contributions on …" → 3, "No contributions on …" → 0 */
 function parseCount(text: string): number {
   const match = /^\s*([\d,]+)\s+contribution/i.exec(text);
   return match ? Number(match[1].replace(/,/g, "")) : 0;
 }
 
-/**
- * Parses the HTML fragment served at github.com/users/:name/contributions.
- * Pure function: no I/O, easy to test against saved fixtures.
- */
 export function parseGitHubContributionsHtml(
   username: string,
   html: string,

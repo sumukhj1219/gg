@@ -8,7 +8,6 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-/** Display face for the wordmark only: a soft, organic serif. Body text stays Inter. */
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],

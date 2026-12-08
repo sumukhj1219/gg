@@ -6,10 +6,6 @@ import { PlantLayerPainter } from "./painters/plant-layer";
 import { defaultPlantPainters } from "./painters/plants";
 import { soilPainter } from "./painters/soil";
 
-export { composeFrame, type SpriteFrame } from "./compositor";
-export { GardenRenderer } from "./garden-renderer";
-export type { GardenLayers, PlantPainter, ScenePainter, Sprite } from "./types";
-
 export function createDefaultRenderer() {
   return new GardenRenderer({
     ground: [soilPainter],

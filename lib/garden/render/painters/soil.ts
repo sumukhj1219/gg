@@ -3,10 +3,8 @@ import { bedPath, DotBatch, ellipse, TAU } from "../canvas-utils";
 import { soilColors } from "../palette";
 import type { ScenePainter } from "../types";
 
-/** Grain dots per path fill: keeps each build step short. */
 const GRAIN_CHUNK = 8000;
 
-/** Flat textured topsoil: tonal blotches, fine grain and small clods. */
 export const soilPainter: ScenePainter = {
   paint(ctx, scene) {
     const steps = this.steps!(ctx, scene);
@@ -14,7 +12,6 @@ export const soilPainter: ScenePainter = {
   },
 
   *steps(ctx, { geometry: g, seed }) {
-    // Paint past the bed so the feathered edge fades soil, not a hard border.
     const grow = g.feather;
     const x = g.slab.x - grow;
     const y = g.slab.y - grow;

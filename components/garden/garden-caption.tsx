@@ -7,9 +7,7 @@ import { CountUp } from "@/components/ui/count-up";
 
 const numberFormat = new Intl.NumberFormat("en-US");
 
-/** Username and a contribution count that ticks up as the garden grows. */
 export function GardenCaption({ username, total, pending }: { username: string; total: number; pending: boolean }) {
-  // Measured after mount so the count starts with the garden's reveal.
   const [delay, setDelay] = useState<number | null>(null);
   useEffect(() => {
     const id = requestAnimationFrame(() => setDelay(msUntilIntroReveal()));

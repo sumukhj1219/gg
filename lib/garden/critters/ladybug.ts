@@ -2,7 +2,6 @@ import type { Ctx } from "../render/types";
 import { inside, pointIn, rand, turnToward } from "./math";
 import type { Critter, CritterWorld, Vec } from "./types";
 
-/** Wanders slowly across the bed, pausing now and then. */
 export class Ladybug implements Critter {
   readonly layer = 1;
   leaving = false;
@@ -48,7 +47,6 @@ export class Ladybug implements Critter {
     this.turn *= 0.96;
     this.heading += this.turn * dt;
 
-    // Turn back toward the middle near the edges of the bed.
     if (!inside({ ...world.bed, x: world.bed.x + 12, y: world.bed.y + 12, width: world.bed.width - 24, height: world.bed.height - 24 }, this.pos)) {
       const cx = world.bed.x + world.bed.width / 2;
       const cy = world.bed.y + world.bed.height / 2;
@@ -76,7 +74,6 @@ export class Ladybug implements Critter {
     ctx.translate(this.pos.x, this.pos.y);
     ctx.rotate(this.heading + Math.PI / 2);
 
-    // Legs
     const walking = this.pauseLeft <= 0;
     ctx.strokeStyle = "#151210";
     ctx.lineWidth = 0.35;
@@ -91,7 +88,6 @@ export class Ladybug implements Critter {
     }
     ctx.stroke();
 
-    // Head
     ctx.fillStyle = "#151210";
     ctx.beginPath();
     ctx.arc(0, -r * 0.85, r * 0.5, 0, Math.PI * 2);
@@ -102,7 +98,6 @@ export class Ladybug implements Critter {
     ctx.arc(r * 0.22, -r * 1.05, r * 0.12, 0, Math.PI * 2);
     ctx.fill();
 
-    // Shell with highlight
     const shell = ctx.createRadialGradient(-r * 0.35, -r * 0.35, 0, 0, 0, r * 1.1);
     shell.addColorStop(0, "#ff7a5a");
     shell.addColorStop(0.6, "#df3a24");

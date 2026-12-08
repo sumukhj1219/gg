@@ -5,10 +5,6 @@ export interface Point {
   y: number;
 }
 
-/**
- * Irregular rounded outline around the origin: an ellipse with jittered
- * radii. `squash` flattens it vertically.
- */
 export function blobOutline(rand: Random, radius: number, options: { sides?: number; squash?: number; jitter?: [number, number] } = {}): Point[] {
   const sides = options.sides ?? 9 + Math.floor(rand() * 4);
   const squash = options.squash ?? range(rand, 0.7, 0.9);

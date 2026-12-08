@@ -7,7 +7,6 @@ import type { FencePainter } from "./types";
 
 export type { FencePainter } from "./types";
 
-/** Draws every fence with the painter registered for its style. */
 export class FenceLayerPainter implements ScenePainter {
   constructor(private readonly painters: readonly FencePainter[]) {}
 

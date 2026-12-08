@@ -3,7 +3,6 @@ import { DotBatch, ellipse } from "../../canvas-utils";
 import { light, mossColors, pebbleColors } from "../../palette";
 import type { FencePainter } from "./types";
 
-/** Dry-stone edging: two staggered courses of rounded stones, a little moss. */
 export const stoneFencePainter: FencePainter = {
   style: "stone",
   paint(ctx, fences) {

@@ -1,18 +1,10 @@
 import type { GardenGeometry } from "./geometry";
 
-/**
- * Every visual element in the garden is a plain data record. Painters turn
- * records into pixels, so the scene can be composed, tested or serialized
- * without a canvas.
- */
 export interface PlantBase {
   x: number;
   y: number;
-  /** Relative size, ~1 is typical. */
   size: number;
-  /** Per-element seed for painter-level variation. */
   seed: number;
-  /** Calendar cell the plant belongs to (rows -1 / 7 are the soil border). */
   col: number;
   row: number;
 }
@@ -40,17 +32,11 @@ export type FenceStyle = "rail" | "picket" | "stone";
 export interface FencePost {
   x: number;
   y: number;
-  /** Outward direction of the enclosure at this post (unit vector). */
   nx: number;
   ny: number;
-  /** How crooked this post is, -1…1. */
   lean: number;
 }
 
-/**
- * A rustic barricade partly enclosing a patch. Posts run along an open,
- * wobbly loop; `gaps[i]` marks a missing section between post i and i+1.
- */
 export interface Fence {
   style: FenceStyle;
   posts: FencePost[];

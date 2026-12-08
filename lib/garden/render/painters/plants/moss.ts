@@ -3,10 +3,6 @@ import { DotBatch, softShadow } from "../../canvas-utils";
 import { light, mossColors } from "../../palette";
 import type { PlantPainter } from "../../types";
 
-/**
- * Cushion moss: dense clusters of tiny bumps, lighter toward each
- * cushion's crown and its lit side. Drawn in batched passes for speed.
- */
 export const mossPainter: PlantPainter<"moss"> = {
   kind: "moss",
   layer: 1,
@@ -29,7 +25,7 @@ export const mossPainter: PlantPainter<"moss"> = {
         const r = range(rand, 0.55, 1.4);
 
         const crown = 1 - dist / m.radius;
-        const lit = -(dx * light.dx + dy * light.dy) / m.radius; // >0 toward light
+        const lit = -(dx * light.dx + dy * light.dy) / m.radius;
         const height = Math.min(0.999, Math.max(0, crown * 0.55 + lit * 0.25 + rand() * 0.45));
 
         shadows.add(mossColors.shadow, m.x + dx + 0.7, m.y + dy + 0.9, r * 1.1);

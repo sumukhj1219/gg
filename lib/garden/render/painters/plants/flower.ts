@@ -3,7 +3,6 @@ import { ellipse, TAU } from "../../canvas-utils";
 import { flowerColors, grassColors, light } from "../../palette";
 import type { PlantPainter } from "../../types";
 
-/** Small clusters of five-petal wildflowers with a pair of leaves. */
 export const flowerPainter: PlantPainter<"flower"> = {
   kind: "flower",
   layer: 5,

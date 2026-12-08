@@ -9,18 +9,14 @@ interface Wings {
 }
 
 const PALETTES: readonly Wings[] = [
-  { fill: "#f7f4ea", tip: "#3b3936", edge: "#cbc5b5" }, // white
-  { fill: "#f4d64e", tip: "#d98f1c", edge: "#c39f2a" }, // sulphur
-  { fill: "#ef8f2f", tip: "#1f1a17", edge: "#2b1e15" }, // orange
-  { fill: "#93b6ee", tip: "#2f4d86", edge: "#5a76a6" }, // blue
+  { fill: "#f7f4ea", tip: "#3b3936", edge: "#cbc5b5" },
+  { fill: "#f4d64e", tip: "#d98f1c", edge: "#c39f2a" },
+  { fill: "#ef8f2f", tip: "#1f1a17", edge: "#2b1e15" },
+  { fill: "#93b6ee", tip: "#2f4d86", edge: "#5a76a6" },
 ];
 
 type State = "flying" | "resting";
 
-/**
- * Flutters between random spots and flowers, sometimes outside the bed,
- * landing now and then with slowly opening wings.
- */
 export class Butterfly implements Critter {
   readonly layer = 3;
   leaving = false;
@@ -40,7 +36,6 @@ export class Butterfly implements Critter {
   private readonly wings = pickOne(PALETTES);
 
   constructor(world: CritterWorld) {
-    // Fly in from the side.
     const fromLeft = Math.random() < 0.5;
     this.pos = {
       x: fromLeft ? world.roam.x - 30 : world.roam.x + world.roam.width + 30,
@@ -84,7 +79,6 @@ export class Butterfly implements Critter {
     this.vel.x += ((dx / dist) * speed - this.vel.x) * Math.min(1, dt * 2);
     this.vel.y += ((dy / dist) * speed - this.vel.y) * Math.min(1, dt * 2);
 
-    // Erratic flutter sideways to the direction of travel.
     const sway = Math.sin(this.time * 4.3) * 14 + Math.sin(this.time * 9.1) * 6;
     this.pos.x += (this.vel.x + (-this.vel.y / (speed || 1)) * sway) * dt;
     this.pos.y += (this.vel.y + (this.vel.x / (speed || 1)) * sway) * dt;
@@ -118,7 +112,6 @@ export class Butterfly implements Critter {
     ctx.globalAlpha = 1;
   }
 
-  /** 1 = wings flat open (seen from above), small = folded up. */
   private wingOpen() {
     return this.state === "flying"
       ? 0.18 + 0.82 * Math.abs(Math.cos(this.flap))
@@ -132,13 +125,12 @@ export class Butterfly implements Critter {
 
     ctx.save();
     ctx.translate(this.pos.x, this.pos.y + bob);
-    ctx.rotate(this.heading + Math.PI / 2); // local -y = forward
+    ctx.rotate(this.heading + Math.PI / 2);
 
     for (const side of [-1, 1]) {
       ctx.save();
       ctx.scale(side * open, 1);
 
-      // Forewing
       ctx.beginPath();
       ctx.moveTo(0, -0.6);
       ctx.bezierCurveTo(s * 0.5, -s * 1.25, s * 1.25, -s * 1.15, s * 1.05, -s * 0.2);
@@ -150,13 +142,11 @@ export class Butterfly implements Critter {
       ctx.strokeStyle = this.wings.edge;
       ctx.stroke();
 
-      // Tip marking
       ctx.fillStyle = this.wings.tip;
       ctx.beginPath();
       ctx.ellipse(s * 0.88, -s * 0.62, s * 0.24, s * 0.16, -0.6, 0, Math.PI * 2);
       ctx.fill();
 
-      // Hindwing
       ctx.beginPath();
       ctx.moveTo(0, s * 0.1);
       ctx.bezierCurveTo(s * 0.75, s * 0.05, s * 0.95, s * 0.55, s * 0.55, s * 0.95);
@@ -168,7 +158,6 @@ export class Butterfly implements Critter {
       ctx.restore();
     }
 
-    // Body, head, antennae
     ctx.fillStyle = "#2a2420";
     ctx.beginPath();
     ctx.ellipse(0, s * 0.15, s * 0.11, s * 0.62, 0, 0, Math.PI * 2);

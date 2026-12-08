@@ -5,7 +5,6 @@ import type { ContributionCalendar } from "./types";
  * (GitHub GraphQL, GitLab, fixtures for tests…) by implementing this.
  */
 export interface ContributionSource {
-  /** Resolves to `null` when the user does not exist. */
   fetchCalendar(username: string): Promise<ContributionCalendar | null>;
 }
 

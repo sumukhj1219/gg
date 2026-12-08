@@ -12,7 +12,6 @@ import { DayTooltip } from "./day-tooltip";
 
 const renderer = createDefaultRenderer();
 
-/** Render at ≥2× so foliage stays crisp even on standard-density screens. */
 const pixelRatio = () => Math.min(3, Math.max(2, window.devicePixelRatio || 1));
 
 interface Hover {
@@ -23,9 +22,7 @@ interface Hover {
 
 interface Props {
   scene: GardenScene;
-  /** Source data, for the per-day tooltip. Absent for bare soil. */
   calendar?: ContributionCalendar;
-  /** While true the plants sink into the soil (a new garden is loading). */
   pending: boolean;
 }
 
@@ -57,8 +54,6 @@ export function GardenCanvas({ scene, calendar, pending }: Props) {
     if (!pending) animatorRef.current?.enter(msUntilIntroReveal());
   });
 
-  // New data: build the layers in slices between frames (so the intro and
-  // other animations never stall), then swap them in on bare soil and grow.
   useEffect(() => {
     const canvas = canvasRef.current;
     const animator = animatorRef.current;
@@ -78,7 +73,6 @@ export function GardenCanvas({ scene, calendar, pending }: Props) {
     return () => controller.abort();
   }, [scene, width, height]);
 
-  // Loading: sink. Loaded: grow (a garden still being built grows when ready).
   useEffect(() => {
     const animator = animatorRef.current;
     if (!animator) return;

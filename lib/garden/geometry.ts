@@ -1,22 +1,18 @@
-/** Physical layout of the diorama, in CSS pixels. */
 export interface GardenGeometry {
-  /** Calendar cells are narrower than tall, to keep the bed compact. */
   cellWidth: number;
   cellHeight: number;
   cols: number;
   rows: number;
-  /** The planted bed. Its edges feather out into the page. */
   slab: { x: number; y: number; width: number; height: number; radius: number };
-  /** Width of the soft fade around the bed. */
   feather: number;
   canvas: { width: number; height: number };
 }
 
 const CELL_WIDTH = 16;
 const CELL_HEIGHT = 22;
-const INSET = 16; // soil border around the planted grid
+const INSET = 16;
 const FEATHER = 28;
-const MARGIN = 40; // room for the feathered edge to fade out
+const MARGIN = 40;
 
 export function createGeometry(cols: number, rows = 7): GardenGeometry {
   const width = cols * CELL_WIDTH + INSET * 2;
@@ -33,7 +29,6 @@ export function createGeometry(cols: number, rows = 7): GardenGeometry {
   };
 }
 
-/** Top-left corner of a calendar cell on the canvas. */
 export function cellOrigin(g: GardenGeometry, col: number, row: number) {
   return {
     x: g.slab.x + INSET + col * g.cellWidth,
@@ -41,7 +36,6 @@ export function cellOrigin(g: GardenGeometry, col: number, row: number) {
   };
 }
 
-/** Inverse of `cellOrigin`; returns null outside the grid. */
 export function cellAt(g: GardenGeometry, x: number, y: number) {
   const col = Math.floor((x - g.slab.x - INSET) / g.cellWidth);
   const row = Math.floor((y - g.slab.y - INSET) / g.cellHeight);

@@ -1,7 +1,3 @@
-/**
- * Message written on the bare soil. Fades in once loading settles, so it
- * appears after the previous garden has sunk away.
- */
 export function SoilMessage({ title, detail, pending }: { title: string; detail?: string; pending: boolean }) {
   return (
     <div

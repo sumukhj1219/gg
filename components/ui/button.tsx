@@ -1,6 +1,5 @@
 import type { ButtonHTMLAttributes } from "react";
 
-/** Primary action button. Its surface (gradient, insets, halo) lives in `.surface-primary`. */
 export function Button({ className = "", ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button

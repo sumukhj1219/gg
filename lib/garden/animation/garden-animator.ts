@@ -7,14 +7,6 @@ import { growTiming, sinkTiming } from "./timing";
 
 type Phase = "hidden" | "entering" | "shown" | "exiting";
 
-/**
- * Drives the garden canvas: plants sprout in a left-to-right wave with
- * silver sparkles, or sink back into the soil. Only runs a frame loop
- * while something is moving.
- *
- * Plants that finish sprouting are baked into one bitmap, so each frame
- * only redraws the cells still in motion.
- */
 export class GardenAnimator {
   private layers: GardenLayers | null = null;
   private phase: Phase = "hidden";
@@ -33,7 +25,6 @@ export class GardenAnimator {
     private readonly reducedMotion = false,
   ) {}
 
-  /** Swaps in a newly rendered garden; plants start hidden (bare soil). */
   setLayers(layers: GardenLayers) {
     this.layers = layers;
     const { width, height } = this.ctx.canvas;
@@ -44,7 +35,6 @@ export class GardenAnimator {
     this.draw(performance.now());
   }
 
-  /** Grows the plants left to right. No-op if already growing or grown. */
   enter(delay = 0) {
     const layers = this.layers;
     if (!layers || this.phase === "entering" || this.phase === "shown") return;
@@ -66,7 +56,6 @@ export class GardenAnimator {
     this.start("entering");
   }
 
-  /** Sinks the plants back into the soil. */
   exit() {
     const layers = this.layers;
     if (!layers || this.phase === "hidden" || this.phase === "exiting") return;
@@ -119,7 +108,6 @@ export class GardenAnimator {
     this.raf = requestAnimationFrame(tick);
   }
 
-  /** Fences fade in early in the growth and out with the sinking. */
   private structureAlpha(elapsed: number) {
     switch (this.phase) {
       case "shown":
@@ -133,7 +121,6 @@ export class GardenAnimator {
     }
   }
 
-  /** Draws one frame; returns whether another frame is needed. */
   private draw(now: number): boolean {
     const layers = this.layers;
     if (!layers) return false;
@@ -148,7 +135,7 @@ export class GardenAnimator {
       switch (this.phase) {
         case "shown":
         case "hidden":
-          return null; // shown plants are all baked
+          return null;
         case "entering": {
           if (this.bakedSprites.has(sprite)) return null;
           const t = (elapsed - delay) / growTiming.sprout;

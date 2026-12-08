@@ -5,7 +5,6 @@ import { cellOrigin, createGeometry } from "./geometry";
 import type { GardenScene, Plant } from "./types";
 import { flowerPalettes, vegetationByLevel, type VegetationProfile } from "./vegetation";
 
-/** Lets plants spill slightly past their cell so the grid reads as organic. */
 const SPILL = 0.2;
 
 interface Cell {
@@ -55,7 +54,6 @@ function plantCell(rand: Random, profile: VegetationProfile, cell: Cell): Plant[
   return plants;
 }
 
-/** Turns a contribution calendar into a deterministic garden scene. */
 export function composeScene(calendar: ContributionCalendar): GardenScene {
   const geometry = createGeometry(Math.max(calendar.weeks, 1));
   const seed = hashString(calendar.username.toLowerCase());
@@ -68,7 +66,6 @@ export function composeScene(calendar: ContributionCalendar): GardenScene {
     plants.push(...plantCell(rand, vegetationByLevel[day.level], cell));
   }
 
-  // Sparse wild growth in the soil border so the edges don't look trimmed.
   const rand = createRandom(seed);
   const { slab } = geometry;
   for (let i = 0; i < geometry.cols * 0.8; i++) {
@@ -90,10 +87,8 @@ export function composeScene(calendar: ContributionCalendar): GardenScene {
   return { geometry, seed, plants, fences: composeFences(calendar, geometry, seed) };
 }
 
-/** Weeks shown for a garden with no data: one year, like GitHub's calendar. */
 const EMPTY_WEEKS = 53;
 
-/** An unplanted bed: just soil, for usernames with no garden. */
 export function composeBareScene(username: string): GardenScene {
   return {
     geometry: createGeometry(EMPTY_WEEKS),

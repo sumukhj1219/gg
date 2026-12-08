@@ -2,10 +2,6 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-/**
- * Centers the garden at full size. On narrow screens it scrolls
- * horizontally (starting from the middle) instead of scaling down.
- */
 export function GardenStage({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 

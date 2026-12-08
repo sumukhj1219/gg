@@ -13,12 +13,9 @@ interface Particle {
 }
 
 const SILVER = ["#ffffff", "#f1f4f8", "#dfe4ea", "#c7ced7", "#aeb6c1"];
-/** Stamp resolution: drawn once, scaled per particle. */
 const STAMP_PX = 48;
-/** Half the stamp's extent in units of particle size. */
 const STAMP_REACH = 2.6;
 
-/** A soft halo plus a four-point star: a glint rather than a dot. */
 function createStamp(color: string): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = STAMP_PX;
@@ -48,7 +45,6 @@ function createStamp(color: string): HTMLCanvasElement {
 let stamps: HTMLCanvasElement[] | null = null;
 const getStamps = () => (stamps ??= SILVER.map(createStamp));
 
-/** Short-lived silver glints that drift up and twinkle. */
 export class SparkleField {
   private particles: Particle[] = [];
 

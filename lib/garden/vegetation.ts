@@ -8,7 +8,6 @@ import type { FlowerPalette } from "./types";
  */
 export interface VegetationProfile {
   pebbles: number;
-  /** Larger stones; kept rare so they read as features. */
   rocks: number;
   moss: number;
   mossRadius: [number, number];
@@ -16,7 +15,6 @@ export interface VegetationProfile {
   clover: number;
   flowers: number;
   shrubs: number;
-  /** Tiny star-like blossoms scattered through the moss. */
   blossoms: number;
 }
 
@@ -28,7 +26,6 @@ export const vegetationByLevel: Record<ContributionLevel, VegetationProfile> = {
   4: { pebbles: 0.12, rocks: 0.015, moss: 6, mossRadius: [10, 13], grass: 2.2, clover: 0.4, flowers: 1.4, shrubs: 0.3, blossoms: 4.5 },
 };
 
-/** Weighted toward white, like wild meadow flowers. */
 export const flowerPalettes: readonly FlowerPalette[] = [
   "white", "white", "white", "white", "butter", "butter", "lilac", "blush",
 ];

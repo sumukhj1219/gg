@@ -2,7 +2,6 @@ import { createRandom, range } from "@/lib/random";
 import { TAU } from "../canvas-utils";
 import type { ScenePainter } from "../types";
 
-/** Far enough to keep the mask's source shape outside the canvas. */
 const OFFSCREEN = 100_000;
 
 /**
@@ -27,7 +26,6 @@ export const featherEdgePainter: ScenePainter = {
     m.beginPath();
     m.roundRect(x + inset, y + inset, width - inset * 2, height - inset * 2, radius);
 
-    // Organic lobes along the edge so the fade isn't a perfect rectangle.
     const rand = createRandom(seed ^ 0xfea7);
     const lobe = (cx: number, cy: number) => {
       const r = range(rand, 6, 16);

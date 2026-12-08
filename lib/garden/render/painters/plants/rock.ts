@@ -4,7 +4,6 @@ import { DotBatch, softShadow, TAU, traceBlob as trace } from "../../canvas-util
 import { light, mossColors, pebbleColors } from "../../palette";
 import type { PlantPainter } from "../../types";
 
-/** Bigger garden stones: lit top-left, shaded below, a crack, sometimes moss. */
 export const rockPainter: PlantPainter<"rock"> = {
   kind: "rock",
   layer: 0,
@@ -16,13 +15,11 @@ export const rockPainter: PlantPainter<"rock"> = {
       const pts = blobOutline(rand, r);
       const { x, y } = rock;
 
-      // Grounding: soft contact shadow plus a firm cast shadow.
       softShadow(ctx, x + r * 0.35, y + r * 0.45, r * 1.7, 0.5);
       trace(ctx, pts, x + light.shadowX * 1.6, y + light.shadowY * 1.6);
       ctx.fillStyle = "rgba(10, 6, 2, 0.45)";
       ctx.fill();
 
-      // Body
       const body = ctx.createRadialGradient(x - r * 0.45, y - r * 0.5, r * 0.1, x, y, r * 1.25);
       body.addColorStop(0, tone.light);
       body.addColorStop(0.55, tone.dark);
@@ -31,7 +28,6 @@ export const rockPainter: PlantPainter<"rock"> = {
       ctx.fillStyle = body;
       ctx.fill();
 
-      // Raised lit face on the upper-left
       ctx.save();
       trace(ctx, pts, x, y);
       ctx.clip();
@@ -42,7 +38,6 @@ export const rockPainter: PlantPainter<"rock"> = {
       ctx.fillStyle = face;
       ctx.fill();
 
-      // Surface speckle
       const grain = new DotBatch();
       for (let i = 0; i < r * 5; i++) {
         const a = rand() * TAU;
@@ -51,7 +46,6 @@ export const rockPainter: PlantPainter<"rock"> = {
       }
       grain.fill(ctx);
 
-      // A hairline crack
       if (rand() < 0.7) {
         const a = rand() * TAU;
         ctx.strokeStyle = "rgba(20, 14, 10, 0.55)";
@@ -67,7 +61,6 @@ export const rockPainter: PlantPainter<"rock"> = {
         ctx.stroke();
       }
 
-      // Moss cap on the shaded, damp side
       if (rand() < 0.45) {
         const moss = new DotBatch();
         const cx = x + r * range(rand, -0.1, 0.35);

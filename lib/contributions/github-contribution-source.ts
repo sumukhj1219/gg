@@ -4,10 +4,6 @@ import {
 } from "./contribution-source";
 import { parseGitHubContributionsHtml } from "./github-html-parser";
 
-/**
- * Reads the public contributions calendar GitHub renders on profiles.
- * Needs no token, so it works for any public user out of the box.
- */
 export class GitHubContributionSource implements ContributionSource {
   constructor(private readonly baseUrl = "https://github.com") {}
 

@@ -1,7 +1,6 @@
 import { createGeometry } from "@/lib/garden/geometry";
 import { GardenStage } from "./garden-stage";
 
-/** Same footprint as a real garden, so nothing shifts when it loads. */
 export function GardenSkeleton() {
   const g = createGeometry(53);
   return (

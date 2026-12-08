@@ -6,13 +6,11 @@ import { prefersReducedMotion } from "@/lib/garden/animation/timing";
 
 interface Props {
   value: number;
-  /** ms before counting starts; `null` waits (shows 0). */
   delay: number | null;
   duration: number;
   format?: (n: number) => string;
 }
 
-/** Counts from 0 up to `value` with an ease-out, in fixed-width digits. */
 export function CountUp({ value, delay, duration, format = String }: Props) {
   const [shown, setShown] = useState(0);
 

@@ -3,7 +3,6 @@ import { createRandom, pick, range, type Random } from "@/lib/random";
 import { cellOrigin, type GardenGeometry } from "./geometry";
 import type { Fence, FencePost, FenceStyle } from "./types";
 
-/** Distance between posts for each style (px). */
 const SPACING: Record<FenceStyle, number> = { rail: 12, picket: 5.6, stone: 5 };
 const STYLES: readonly FenceStyle[] = ["rail", "rail", "picket", "stone"];
 
@@ -17,10 +16,6 @@ interface Area {
 const overlaps = (a: Area, b: Area) =>
   a.col < b.col + b.cols + 1 && b.col < a.col + a.cols + 1 && a.row < b.row + b.rows && b.row < a.row + a.rows;
 
-/**
- * Samples a wobbly rounded loop (a squircle with low-frequency bumps)
- * at even spacing, so the enclosure never looks drawn with a ruler.
- */
 function loop(rand: Random, cx: number, cy: number, a: number, b: number, spacing: number): FencePost[] {
   const p1 = rand() * 6.28;
   const p2 = rand() * 6.28;
@@ -54,17 +49,12 @@ function loop(rand: Random, cx: number, cy: number, a: number, b: number, spacin
   return posts;
 }
 
-/** Keeps a contiguous run of the loop: fences are left open, not sealed. */
 function openRun<T>(rand: Random, items: T[]): T[] {
   const keep = Math.round(items.length * range(rand, 0.5, 0.92));
   const start = Math.floor(rand() * items.length);
   return Array.from({ length: keep }, (_, i) => items[(start + i) % items.length]);
 }
 
-/**
- * Places a few imperfect barricades, preferring to protect the busiest
- * patches. Deterministic per user.
- */
 export function composeFences(calendar: ContributionCalendar, g: GardenGeometry, seed: number): Fence[] {
   const rand = createRandom(seed ^ 0xfe7ce);
   if (g.cols < 8) return [];
@@ -102,7 +92,6 @@ export function composeFences(calendar: ContributionCalendar, g: GardenGeometry,
       SPACING[style],
     );
 
-    // Lose a few pickets/stones outright; rails get missing sections instead.
     const posts = openRun(rand, all).filter(() => style === "rail" || rand() > 0.07);
     const gaps = posts.map(() => rand() < (style === "rail" ? 0.12 : 0.04));
     fences.push({ style, posts, gaps, seed: Math.floor(rand() * 2 ** 31) });

@@ -3,7 +3,6 @@ import { DotBatch } from "../../canvas-utils";
 import { flowerColors } from "../../palette";
 import type { PlantPainter } from "../../types";
 
-/** Pin-head flowers peeking out of the moss, a few per cluster. */
 export const blossomPainter: PlantPainter<"blossom"> = {
   kind: "blossom",
   layer: 6,
@@ -20,7 +19,6 @@ export const blossomPainter: PlantPainter<"blossom"> = {
         const y = b.y + range(rand, -2.5, 2.5);
         const r = range(rand, 0.75, 1.15) * b.size;
         shadows.add("rgba(6, 10, 3, 0.55)", x + 0.6, y + 0.8, r * 1.1);
-        // Four tight petals read as a tiny star at this scale.
         for (let p = 0; p < 4; p++) {
           const a = (p * Math.PI) / 2 + rand() * 0.4;
           petals.add(flowerColors.white.petal, x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.6);

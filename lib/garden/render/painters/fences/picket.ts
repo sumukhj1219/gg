@@ -4,7 +4,6 @@ import type { FencePainter } from "./types";
 
 const PAINT = ["#ece6d8", "#e2dac8", "#d7ceba", "#c9bfa9"];
 
-/** Weathered picket fence: a thin rail with uneven, sometimes leaning pickets. */
 export const picketFencePainter: FencePainter = {
   style: "picket",
   paint(ctx, fences) {
@@ -34,7 +33,6 @@ export const picketFencePainter: FencePainter = {
         ctx.fillRect(-h + light.shadowX * 1.4, -w + light.shadowY * 1.4, h * 2, w * 2);
         ctx.fillStyle = pick(rand, PAINT);
         ctx.fillRect(-h, -w, h * 2, w * 2);
-        // Pointed tip toward the outside of the enclosure
         ctx.beginPath();
         ctx.moveTo(h, -w);
         ctx.lineTo(h + w * 1.1, 0);

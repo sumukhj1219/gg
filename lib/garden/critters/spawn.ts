@@ -6,12 +6,10 @@ import type { Critter, CritterWorld, Vec } from "./types";
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
-/** Flowers and shrubs critters can visit. */
 export function perchesOf(scene: GardenScene): Vec[] {
   const plants = scene.plants
     .filter((p) => p.kind === "flower" || p.kind === "shrub" || p.kind === "blossom")
     .map((p) => ({ x: p.x, y: p.y }));
-  // The odd fence post makes a good resting spot too.
   const posts = scene.fences
     .filter((f) => f.style !== "stone")
     .flatMap((f) => f.posts.filter((_, i) => i % 4 === 0))
@@ -19,7 +17,6 @@ export function perchesOf(scene: GardenScene): Vec[] {
   return [...plants, ...posts];
 }
 
-/** A livelier garden attracts more visitors. */
 export function spawnCritters(scene: GardenScene, world: CritterWorld): Critter[] {
   const flowers = scene.plants.filter((p) => p.kind === "flower").length;
   const moss = scene.plants.filter((p) => p.kind === "moss").length;

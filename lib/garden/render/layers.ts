@@ -1,6 +1,5 @@
 import type { Layer } from "./types";
 
-/** Creates an offscreen canvas whose context draws in CSS pixels. */
 export function createLayer(width: number, height: number, ratio: number): Layer {
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.ceil(width * ratio));

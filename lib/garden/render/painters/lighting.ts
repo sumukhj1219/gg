@@ -1,6 +1,5 @@
 import type { ScenePainter } from "../types";
 
-/** Soft key light from the top-left; the bed stays flat, no rims or depth. */
 export const lightingPainter: ScenePainter = {
   paint(ctx, { geometry: g }) {
     const { width, height } = g.canvas;

@@ -4,10 +4,6 @@ import type { Ctx } from "./types";
 
 export const TAU = Math.PI * 2;
 
-/**
- * Collects many circles per color into one path each, so thousands of
- * moss dots cost a handful of fill calls.
- */
 export class DotBatch {
   private readonly paths = new Map<string, Path2D>();
 
@@ -27,7 +23,6 @@ export class DotBatch {
   }
 }
 
-/** The bed grown outward by `grow` px on every side. */
 export function bedPath(g: GardenGeometry, grow = 0) {
   const { x, y, width, height, radius } = g.slab;
   const path = new Path2D();
@@ -50,7 +45,6 @@ export function ellipse(ctx: Ctx, x: number, y: number, rx: number, ry: number, 
   ctx.ellipse(x, y, rx, ry, rotation, 0, TAU);
 }
 
-/** Smooth closed path through a blob outline's edge midpoints. */
 export function traceBlob(ctx: Ctx, pts: readonly Point[], dx: number, dy: number, scale = 1) {
   const mid = (a: Point, b: Point) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
   const start = mid(pts[pts.length - 1], pts[0]);

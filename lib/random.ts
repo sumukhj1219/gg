@@ -1,8 +1,5 @@
-/** Deterministic PRNG utilities so a user's garden looks the same every visit. */
-
 export type Random = () => number;
 
-/** 32-bit FNV-1a string hash. */
 export function hashString(value: string): number {
   let hash = 0x811c9dc5;
   for (let i = 0; i < value.length; i++) {
@@ -12,7 +9,6 @@ export function hashString(value: string): number {
   return hash >>> 0;
 }
 
-/** Mulberry32: small, fast, good enough for procedural art. */
 export function createRandom(seed: number): Random {
   let a = seed >>> 0;
   return () => {
@@ -34,7 +30,6 @@ export function pick<T>(rand: Random, items: readonly T[]): T {
   return items[Math.floor(rand() * items.length)];
 }
 
-/** Integer count from a fractional expectation, e.g. 1.4 → 1 or 2. */
 export function count(rand: Random, expected: number): number {
   const whole = Math.floor(expected);
   return whole + (rand() < expected - whole ? 1 : 0);

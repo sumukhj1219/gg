@@ -9,14 +9,9 @@ import { msUntilIntroReveal } from "@/lib/intro";
 interface Props {
   scene: GardenScene;
   pending: boolean;
-  /** The element the garden canvas is drawn in (its top-left = garden origin). */
   anchorRef: RefObject<HTMLElement | null>;
 }
 
-/**
- * Transparent canvas over and around the garden where butterflies, bees
- * and ladybugs live. It ignores the pointer, so the garden stays hoverable.
- */
 export function CritterLayer({ scene, pending, anchorRef }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const systemRef = useRef<CritterSystem | null>(null);
@@ -55,25 +50,21 @@ export function CritterLayer({ scene, pending, anchorRef }: Props) {
     };
   }, [anchorRef]);
 
-  // Visitors show up once the garden is mostly grown.
   const arrive = useEffectEvent((delay: number) => {
     if (!pending && scene.plants.length) systemRef.current?.arrive(scene, delay + growTotal * 0.6);
   });
 
-  // New garden: current visitors leave, new ones come.
   useEffect(() => {
     systemRef.current?.depart();
     arrive(msUntilIntroReveal());
   }, [scene]);
 
-  // Loading: everyone leaves. Loaded: they come back.
   useEffect(() => {
     if (pending) systemRef.current?.depart();
     else arrive(0);
   }, [pending]);
 
   // The wrapper sets the area; the canvas fills it at 100%. (A canvas sized
-  // only by insets takes its intrinsic size, and resizing it would loop.)
   return (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-28 -bottom-4">
       <canvas ref={canvasRef} className="block size-full" />

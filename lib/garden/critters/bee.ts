@@ -2,7 +2,6 @@ import type { Ctx } from "../render/types";
 import { pickOne, pointIn, rand, turnToward } from "./math";
 import type { Critter, CritterWorld, Vec } from "./types";
 
-/** Zips from flower to flower and hovers over each for a moment. */
 export class Bee implements Critter {
   readonly layer = 2;
   leaving = false;
@@ -24,7 +23,6 @@ export class Bee implements Critter {
 
   private nextFlower(world: CritterWorld): Vec {
     if (!world.perches.length) return pointIn(world.bed, 10);
-    // Prefer nearby flowers, like a real forager.
     const near = world.perches.filter((p) => Math.hypot(p.x - this.pos.x, p.y - this.pos.y) < 140);
     return pickOne(near.length > 1 ? near : world.perches);
   }
@@ -57,7 +55,6 @@ export class Bee implements Critter {
     this.pos.y += Math.sin(this.heading) * step;
   }
 
-  /** Small figure-eight while hovering. */
   private get jitter(): Vec {
     return { x: Math.sin(this.time * 7) * 1.4, y: Math.sin(this.time * 14) * 0.9 - 2.5 };
   }
@@ -79,7 +76,6 @@ export class Bee implements Critter {
     ctx.translate(this.pos.x + j.x, this.pos.y + j.y);
     ctx.rotate(this.heading + Math.PI / 2);
 
-    // Blurred, flickering wings
     const beat = 0.7 + 0.3 * Math.abs(Math.sin(this.time * 90));
     ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
     for (const side of [-1, 1]) {
@@ -88,7 +84,6 @@ export class Bee implements Critter {
       ctx.fill();
     }
 
-    // Striped body
     ctx.save();
     ctx.beginPath();
     ctx.ellipse(0, s * 0.2, s * 0.62, s * 1.05, 0, 0, Math.PI * 2);

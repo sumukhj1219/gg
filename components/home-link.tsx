@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import { siteConfig } from "@/lib/config";
 import { useGardenTransition } from "./garden/garden-transition";
 
-/** Links home; with JS it swaps back to the default garden in place. */
 export function HomeLink({ children }: { children: ReactNode }) {
   const { load } = useGardenTransition();
   return (

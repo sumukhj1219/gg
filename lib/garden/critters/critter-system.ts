@@ -3,9 +3,7 @@ import type { Ctx } from "../render/types";
 import { perchesOf, spawnCritters } from "./spawn";
 import type { Critter, CritterWorld, Rect } from "./types";
 
-/** Where the overlay canvas sits relative to the garden, in CSS px. */
 export interface Viewport {
-  /** Garden origin inside the overlay. */
   offsetX: number;
   offsetY: number;
   width: number;
@@ -13,22 +11,16 @@ export interface Viewport {
   ratio: number;
 }
 
-/** How far around the bed flyers may wander. */
 const ROAM = { x: 140, top: 110, bottom: 70 };
 
 type Spawner = (scene: GardenScene, world: CritterWorld) => Critter[];
 
-/**
- * Runs the critters on an overlay canvas that is larger than the garden,
- * so flyers can leave the bed. Owns its own frame loop.
- */
 export class CritterSystem {
   private critters: Critter[] = [];
   private queued: { scene: GardenScene; at: number } | null = null;
   private bed: Rect | null = null;
   private perches: CritterWorld["perches"] = [];
   private raf = 0;
-  /** Whether the canvas still shows something that needs clearing. */
   private dirty = false;
   private last = 0;
   private active = true;
@@ -39,7 +31,6 @@ export class CritterSystem {
     private readonly spawn: Spawner = spawnCritters,
   ) {}
 
-  /** Brings a fresh set of visitors after `delayMs`, unless some are here or on their way. */
   arrive(scene: GardenScene, delayMs: number) {
     if (this.queued || this.critters.some((c) => !c.leaving)) return;
     this.bed = scene.geometry.slab;
@@ -48,7 +39,6 @@ export class CritterSystem {
     this.run();
   }
 
-  /** Sends everyone away (flyers leave, crawlers fade). */
   depart() {
     this.queued = null;
     const world = this.world();
@@ -56,7 +46,6 @@ export class CritterSystem {
     this.run();
   }
 
-  /** Pause while off-screen. */
   setActive(active: boolean) {
     this.active = active;
     if (active) this.run();
@@ -85,7 +74,6 @@ export class CritterSystem {
   private world(view = this.viewport()): CritterWorld | null {
     if (!view || !this.bed) return null;
     const bed = this.bed;
-    // Overlay bounds in garden coordinates, limited to a band around the bed.
     const left = Math.max(-view.offsetX + 8, bed.x - ROAM.x);
     const top = Math.max(-view.offsetY + 8, bed.y - ROAM.top);
     const right = Math.min(view.width - view.offsetX - 8, bed.x + bed.width + ROAM.x);
