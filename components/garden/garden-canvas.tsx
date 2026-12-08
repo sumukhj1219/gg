@@ -1,11 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState, type PointerEvent } from "react";
 import type { ContributionCalendar, ContributionDay } from "@/lib/contributions/types";
-import { composeScene } from "@/lib/garden/compose-scene";
+import { GardenAnimator } from "@/lib/garden/animation/garden-animator";
+import { prefersReducedMotion } from "@/lib/garden/animation/timing";
 import { cellAt } from "@/lib/garden/geometry";
 import { createDefaultRenderer } from "@/lib/garden/render";
+import type { GardenScene } from "@/lib/garden/types";
+import { msUntilIntroReveal } from "@/lib/intro";
 import { DayTooltip } from "./day-tooltip";
+
+const renderer = createDefaultRenderer();
 
 /** Render at ≥2× so foliage stays crisp even on standard-density screens. */
 const pixelRatio = () => Math.min(3, Math.max(2, window.devicePixelRatio || 1));
@@ -16,28 +21,70 @@ interface Hover {
   y: number;
 }
 
-export function GardenCanvas({ calendar }: { calendar: ContributionCalendar }) {
+interface Props {
+  scene: GardenScene;
+  /** Source data, for the per-day tooltip. Absent for bare soil. */
+  calendar?: ContributionCalendar;
+  /** While true the plants sink into the soil (a new garden is loading). */
+  pending: boolean;
+}
+
+export function GardenCanvas({ scene, calendar, pending }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const animatorRef = useRef<GardenAnimator | null>(null);
+  /** True while new layers are being built; the old ones must not regrow. */
+  const buildingRef = useRef(false);
   const [hover, setHover] = useState<Hover | null>(null);
 
-  const scene = useMemo(() => composeScene(calendar), [calendar]);
   const dayAt = useMemo(
-    () => new Map(calendar.days.map((d) => [`${d.week}:${d.weekday}`, d])),
+    () => new Map((calendar?.days ?? []).map((d) => [`${d.week}:${d.weekday}`, d])),
     [calendar],
   );
   const { width, height } = scene.geometry.canvas;
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
+    const ctx = canvasRef.current?.getContext("2d");
+    if (!ctx) return;
+    const animator = new GardenAnimator(ctx, prefersReducedMotion());
+    animatorRef.current = animator;
+    return () => {
+      animator.destroy();
+      animatorRef.current = null;
+    };
+  }, []);
 
+  const growIfSettled = useEffectEvent(() => {
+    if (!pending) animatorRef.current?.enter(msUntilIntroReveal());
+  });
+
+  // New data: build the layers in slices between frames (so the intro and
+  // other animations never stall), then swap them in on bare soil and grow.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const animator = animatorRef.current;
+    if (!canvas || !animator) return;
+
+    const controller = new AbortController();
     const ratio = pixelRatio();
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    createDefaultRenderer().render(ctx, scene);
+    buildingRef.current = true;
+    renderer.buildAsync(scene, ratio, controller.signal).then((layers) => {
+      if (!layers) return;
+      buildingRef.current = false;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      animator.setLayers(layers);
+      growIfSettled();
+    });
+    return () => controller.abort();
   }, [scene, width, height]);
+
+  // Loading: sink. Loaded: grow (a garden still being built grows when ready).
+  useEffect(() => {
+    const animator = animatorRef.current;
+    if (!animator) return;
+    if (pending) animator.exit();
+    else if (!buildingRef.current) animator.enter();
+  }, [pending]);
 
   function handlePointerMove(event: PointerEvent<HTMLCanvasElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -54,11 +101,11 @@ export function GardenCanvas({ calendar }: { calendar: ContributionCalendar }) {
         ref={canvasRef}
         style={{ width, height }}
         role="img"
-        aria-label={`${calendar.username}'s garden, grown from ${calendar.total} contributions`}
+        aria-label={calendar ? `${calendar.username}'s garden, grown from ${calendar.total} contributions` : "Bare soil"}
         onPointerMove={handlePointerMove}
         onPointerLeave={() => setHover(null)}
       />
-      {hover && <DayTooltip day={hover.day} x={hover.x} y={hover.y} />}
+      {hover && !pending && <DayTooltip day={hover.day} x={hover.x} y={hover.y} />}
     </div>
   );
 }

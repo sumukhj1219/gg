@@ -31,6 +31,8 @@ export const pebbleColors = [
   { light: "#b3aa9b", dark: "#5f574c" },
   { light: "#a2917c", dark: "#56483a" },
   { light: "#c2bcb1", dark: "#6c6760" },
+  { light: "#d6cfc2", dark: "#7d756a" },
+  { light: "#9a8f86", dark: "#4a423c" },
 ];
 
 /** Light comes from the top-left, so shadows fall down-right. */

@@ -1,4 +1,5 @@
 import type { GardenGeometry } from "../geometry";
+import type { Point } from "../shape";
 import type { Ctx } from "./types";
 
 export const TAU = Math.PI * 2;
@@ -26,18 +27,11 @@ export class DotBatch {
   }
 }
 
-export function slabTopPath(g: GardenGeometry, extendBottom = 0) {
+/** The bed grown outward by `grow` px on every side. */
+export function bedPath(g: GardenGeometry, grow = 0) {
   const { x, y, width, height, radius } = g.slab;
   const path = new Path2D();
-  path.roundRect(x, y, width, height + extendBottom, radius);
-  return path;
-}
-
-/** Visible front face of the slab, below the top surface. */
-export function slabFacePath(g: GardenGeometry) {
-  const { x, y, width, height, radius } = g.slab;
-  const path = new Path2D();
-  path.roundRect(x, y + radius, width, height - radius + g.depth, [0, 0, radius, radius]);
+  path.roundRect(x - grow, y - grow, width + grow * 2, height + grow * 2, radius + grow);
   return path;
 }
 
@@ -54,4 +48,17 @@ export function softShadow(ctx: Ctx, x: number, y: number, r: number, alpha: num
 export function ellipse(ctx: Ctx, x: number, y: number, rx: number, ry: number, rotation: number) {
   ctx.beginPath();
   ctx.ellipse(x, y, rx, ry, rotation, 0, TAU);
+}
+
+/** Smooth closed path through a blob outline's edge midpoints. */
+export function traceBlob(ctx: Ctx, pts: readonly Point[], dx: number, dy: number, scale = 1) {
+  const mid = (a: Point, b: Point) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  const start = mid(pts[pts.length - 1], pts[0]);
+  ctx.beginPath();
+  ctx.moveTo(dx + start.x * scale, dy + start.y * scale);
+  pts.forEach((p, i) => {
+    const m = mid(p, pts[(i + 1) % pts.length]);
+    ctx.quadraticCurveTo(dx + p.x * scale, dy + p.y * scale, dx + m.x * scale, dy + m.y * scale);
+  });
+  ctx.closePath();
 }

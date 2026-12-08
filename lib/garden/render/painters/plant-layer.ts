@@ -1,34 +1,28 @@
-import type { GardenScene, Plant, PlantKind } from "../../types";
-import { slabTopPath } from "../canvas-utils";
-import type { AnyPlantPainter, Ctx, ScenePainter } from "../types";
-
-/** Overhang allowed past the front edge so foliage spills over the lip. */
-const OVERHANG = 4;
+import type { Plant, PlantKind } from "../../types";
+import type { AnyPlantPainter, Ctx, PlantsPainter } from "../types";
 
 /** Groups plants by kind and hands each group to its registered painter. */
-export class PlantLayerPainter implements ScenePainter {
+export class PlantLayerPainter implements PlantsPainter {
   private readonly painters: AnyPlantPainter[];
 
   constructor(painters: readonly AnyPlantPainter[]) {
     this.painters = [...painters].sort((a, b) => a.layer - b.layer);
   }
 
-  paint(ctx: Ctx, scene: GardenScene) {
-    ctx.clip(slabTopPath(scene.geometry, OVERHANG));
-
+  paint(ctx: Ctx, plants: Plant[]) {
     const groups = new Map<PlantKind, Plant[]>();
-    for (const plant of scene.plants) {
-      const group = groups.get(plant.kind) ?? [];
-      group.push(plant);
-      groups.set(plant.kind, group);
+    for (const plant of plants) {
+      const group = groups.get(plant.kind);
+      if (group) group.push(plant);
+      else groups.set(plant.kind, [plant]);
     }
 
     for (const painter of this.painters) {
-      const plants = groups.get(painter.kind);
-      if (!plants?.length) continue;
-      plants.sort((a, b) => a.y - b.y);
+      const group = groups.get(painter.kind);
+      if (!group?.length) continue;
+      group.sort((a, b) => a.y - b.y);
       ctx.save();
-      painter.paint(ctx, plants as never);
+      painter.paint(ctx, group as never);
       ctx.restore();
     }
   }
