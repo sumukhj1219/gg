@@ -32,8 +32,11 @@ export function GardenCaption({ username, total, pending }: { username: string; 
       <p className="mt-0.5 text-sm text-secondary-foreground">
         <CountUp value={total} delay={delay} duration={growTotal} format={numberFormat.format} /> contributions this
         year
+        <span aria-hidden className="ml-1.5 mr-0.5">
+          ·
+        </span>
+        <ShareLinks username={username} total={total} />
       </p>
-      <ShareLinks username={username} total={total} />
     </footer>
   );
 }
