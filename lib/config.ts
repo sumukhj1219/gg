@@ -4,6 +4,7 @@ export const siteConfig = {
   description:
     "Turn any GitHub contribution graph into a living miniature garden. Enter a username and watch a year of commits bloom into flowers, shrubs and moss.",
   url: "https://gg.sumukh.art",
+  repo: "https://github.com/sumukhj1219/gg",
   author: { name: "Sumukh Joshi", handle: "sumukhj1219", url: "https://github.com/sumukhj1219" },
   keywords: [
     "GitHub contributions",

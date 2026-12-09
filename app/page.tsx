@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense, type CSSProperties } from "react";
 import { Wordmark } from "@/components/brand/wordmark";
+import { SourceLink } from "@/components/source-link";
 import { EdgeMeadows } from "@/components/edge-meadows";
 import { GardenSection } from "@/components/garden/garden-section";
 import { GardenSkeleton } from "@/components/garden/garden-skeleton";
@@ -35,7 +36,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <GardenTransitionProvider>
       <EdgeMeadows />
-      <main className="flex min-h-dvh flex-col items-center justify-center gap-4 py-12">
+      <main className="relative flex min-h-dvh flex-col items-center justify-center gap-4 py-12">
         <header className="flex w-full flex-col items-center gap-5 px-4">
           <h1 className="text-3xl">
             <HomeLink>
@@ -52,6 +53,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
             <GardenSection searchParams={searchParams} />
           </Suspense>
         </div>
+        <SourceLink />
       </main>
     </GardenTransitionProvider>
   );

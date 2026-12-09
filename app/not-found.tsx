@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Wordmark } from "@/components/brand/wordmark";
+import { SourceLink } from "@/components/source-link";
 import { EdgeMeadows } from "@/components/edge-meadows";
 import { buttonClassName } from "@/components/ui/button";
 import { NotFoundGarden } from "@/components/not-found/not-found-garden";
@@ -17,7 +18,7 @@ export default function NotFound() {
   return (
     <>
       <EdgeMeadows />
-      <main className="flex min-h-dvh flex-col items-center justify-center gap-4 py-12">
+      <main className="relative flex min-h-dvh flex-col items-center justify-center gap-4 py-12">
         <header className="flex w-full flex-col items-center px-4">
           <h1 className="text-3xl">
             <Link href="/">
@@ -47,6 +48,7 @@ export default function NotFound() {
             Back to the garden
           </Link>
         </footer>
+        <SourceLink />
       </main>
     </>
   );
