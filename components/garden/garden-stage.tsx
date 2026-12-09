@@ -11,7 +11,7 @@ export function GardenStage({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={ref} className="w-full overflow-x-auto overscroll-x-contain [scrollbar-width:thin]">
+    <div ref={ref} className="w-full overflow-x-auto overscroll-x-contain hidden-scroll">
       <div className="mx-auto w-max px-4">{children}</div>
     </div>
   );

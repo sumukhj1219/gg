@@ -147,3 +147,11 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .intro-title, .intro-leaf, .intro-rise, .intro-lift, .intro-bloom { animation: none; }
 }
+
+/* Scrollable garden bed with no visible scrollbar. */
+.hidden-scroll {
+  scrollbar-width: none;
+}
+.hidden-scroll::-webkit-scrollbar {
+  display: none;
+}
