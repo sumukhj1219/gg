@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { growTotal } from "@/lib/garden/animation/timing";
 import { msUntilIntroReveal } from "@/lib/intro";
 import { CountUp } from "@/components/ui/count-up";
+import { ShareLinks } from "./share-links";
 
 const numberFormat = new Intl.NumberFormat("en-US");
 
@@ -32,6 +33,7 @@ export function GardenCaption({ username, total, pending }: { username: string; 
         <CountUp value={total} delay={delay} duration={growTotal} format={numberFormat.format} /> contributions this
         year
       </p>
+      <ShareLinks username={username} total={total} />
     </footer>
   );
 }
