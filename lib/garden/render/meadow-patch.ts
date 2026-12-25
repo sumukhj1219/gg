@@ -1,4 +1,5 @@
 import { composePatch, type PatchSpec } from "../compose-patch";
+import { paintPatchSnow } from "./painters/christmas";
 import { PlantLayerPainter } from "./painters/plant-layer";
 import { defaultPlantPainters } from "./painters/plants";
 import type { Ctx } from "./types";
@@ -14,6 +15,7 @@ export function paintMeadowPatch(ctx: Ctx, spec: PatchSpec, ratio: number) {
   ctx.clearRect(0, 0, spec.width, spec.height);
   ctx.save();
   plants.paint(ctx, composePatch(spec));
+  if (spec.snowy) paintPatchSnow(ctx, spec);
   ctx.restore();
 
   const mask = scratch(ctx.canvas.width, ctx.canvas.height);

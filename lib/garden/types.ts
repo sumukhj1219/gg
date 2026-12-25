@@ -44,9 +44,31 @@ export interface Fence {
   seed: number;
 }
 
+export interface ChristmasTree {
+  x: number;
+  y: number;
+  radius: number;
+  seed: number;
+}
+
+export interface LightBulb {
+  x: number;
+  y: number;
+  r: number;
+  color: string;
+}
+
+export interface ChristmasDecor {
+  trees: ChristmasTree[];
+  fenceLights: LightBulb[];
+  treeLights: LightBulb[];
+}
+
 export interface GardenScene {
   geometry: GardenGeometry;
   seed: number;
   plants: Plant[];
   fences: Fence[];
+  /** Present only while the garden is decorated for Christmas. */
+  christmas?: ChristmasDecor;
 }

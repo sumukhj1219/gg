@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef } from "react";
+import { useChristmas } from "@/lib/christmas/use-christmas";
 import { composeBareScene, composeScene } from "@/lib/garden/compose-scene";
 import type { GardenResult } from "@/lib/garden/garden-result";
 import { CritterLayer } from "./critter-layer";
@@ -21,15 +22,16 @@ export function GardenExplorer({ initial }: { initial: GardenResult }) {
   const result = loaded ?? initial;
   const calendar = result.status === "ok" ? result.calendar : undefined;
 
+  const christmas = useChristmas();
   const scene = useMemo(
-    () => (calendar ? composeScene(calendar) : composeBareScene(result.username)),
-    [calendar, result.username],
+    () => (calendar ? composeScene(calendar, christmas) : composeBareScene(result.username)),
+    [calendar, christmas, result.username],
   );
   const anchorRef = useRef<HTMLDivElement>(null);
 
   return (
     <section className="relative flex w-full flex-col items-center">
-      <GardenStage>
+      <GardenStage width={scene.geometry.canvas.width}>
         <div ref={anchorRef} className="relative">
           <GardenCanvas scene={scene} calendar={calendar} pending={pending} />
           {result.status !== "ok" && <SoilMessage {...messages[result.status](result.username)} pending={pending} />}

@@ -14,6 +14,7 @@ interface Props {
 
 export function CritterLayer({ scene, pending, anchorRef }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const bedWidth = scene.geometry.canvas.width;
   const systemRef = useRef<CritterSystem | null>(null);
 
   useEffect(() => {
@@ -33,7 +34,15 @@ export function CritterLayer({ scene, pending, anchorRef }: Props) {
       if (!anchor) return null;
       const a = anchor.getBoundingClientRect();
       const o = canvas.getBoundingClientRect();
-      return { offsetX: a.left - o.left, offsetY: a.top - o.top, width: o.width, height: o.height, ratio };
+      // In bed units, so critters shrink along with the bed on small screens.
+      const scale = a.width / bedWidth || 1;
+      return {
+        offsetX: (a.left - o.left) / scale,
+        offsetY: (a.top - o.top) / scale,
+        width: o.width / scale,
+        height: o.height / scale,
+        ratio: ratio * scale,
+      };
     });
     systemRef.current = system;
 
@@ -48,7 +57,7 @@ export function CritterLayer({ scene, pending, anchorRef }: Props) {
       system.destroy();
       systemRef.current = null;
     };
-  }, [anchorRef]);
+  }, [anchorRef, bedWidth]);
 
   const arrive = useEffectEvent((delay: number) => {
     if (!pending && scene.plants.length) systemRef.current?.arrive(scene, delay + growTotal * 0.6);

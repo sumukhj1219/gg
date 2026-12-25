@@ -1,4 +1,4 @@
-import { Leaf } from "./leaf";
+import { WordmarkOrnament } from "./wordmark-ornament";
 
 export function Wordmark() {
   return (
@@ -8,9 +8,7 @@ export function Wordmark() {
         G
         <span className="relative inline-block">
           ı
-          <span className="leaf-anchor">
-            <Leaf className="intro-leaf leaf" />
-          </span>
+          <WordmarkOrnament />
         </span>
         t Garden
       </span>

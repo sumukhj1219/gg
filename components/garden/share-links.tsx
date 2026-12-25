@@ -7,9 +7,10 @@ function gardenUrl(username: string) {
   return `${siteConfig.url}/?${siteConfig.usernameParam}=${encodeURIComponent(username)}`;
 }
 
-function shareTargets(username: string, total: number) {
+function shareTargets(username: string, total: number, christmas: boolean) {
   const url = gardenUrl(username);
-  const text = `${username}'s GitHub year, grown into a garden 🌱\n${numberFormat.format(total)} contributions`;
+  const grown = christmas ? "a snowy Christmas garden 🎄" : "a garden 🌱";
+  const text = `${username}'s GitHub year, grown into ${grown}\n${numberFormat.format(total)} contributions`;
   return {
     x: `https://x.com/intent/post?${new URLSearchParams({ text, url })}`,
     // LinkedIn only accepts a URL; the card comes from the page's Open Graph tags.
@@ -32,8 +33,8 @@ function ShareLink({ href, label, children }: { href: string; label: string; chi
   );
 }
 
-export function ShareLinks({ username, total }: { username: string; total: number }) {
-  const targets = shareTargets(username, total);
+export function ShareLinks({ username, total, christmas }: { username: string; total: number; christmas: boolean }) {
+  const targets = shareTargets(username, total, christmas);
   return (
     <span className="inline-flex items-center align-middle">
       <ShareLink href={targets.x} label="Share on X">

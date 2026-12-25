@@ -5,15 +5,15 @@ export function GardenSkeleton() {
   const g = createGeometry(53);
   return (
     <section className="flex w-full flex-col items-center" aria-busy="true">
-      <GardenStage>
-        <div className="relative" style={{ width: g.canvas.width, height: g.canvas.height }}>
+      <GardenStage width={g.canvas.width}>
+        <div className="relative" style={{ aspectRatio: `${g.canvas.width} / ${g.canvas.height}` }}>
           <div
             className="absolute animate-pulse bg-secondary"
             style={{
-              left: g.slab.x,
-              top: g.slab.y,
-              width: g.slab.width,
-              height: g.slab.height,
+              left: `${(g.slab.x / g.canvas.width) * 100}%`,
+              top: `${(g.slab.y / g.canvas.height) * 100}%`,
+              width: `${(g.slab.width / g.canvas.width) * 100}%`,
+              height: `${(g.slab.height / g.canvas.height) * 100}%`,
               borderRadius: g.slab.radius,
               filter: `blur(${g.feather / 2}px)`,
             }}

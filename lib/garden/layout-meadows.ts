@@ -84,7 +84,8 @@ function edgeTufts(rand: Random, base: number, edge: Edge, view: { w: number; h:
 
 export function layoutMeadows(rand: Random, w: number, h: number): PlacedPatch[] {
   const view = { w, h };
-  const base = Math.max(120, Math.min(290, Math.min(w, h) * 0.3));
+  const phone = w < 640;
+  const base = phone ? w * 0.2 : Math.max(120, Math.min(290, Math.min(w, h) * 0.3));
 
   const [tl, tr, bl, br] = [
     corner(rand, base, false, false, view),
@@ -99,6 +100,8 @@ export function layoutMeadows(rand: Random, w: number, h: number): PlacedPatch[]
   const { width: brw, height: brh } = br.spec;
 
   const patches = [tl, tr, bl, br];
+  // Corners alone frame a phone; tufts would crowd the text.
+  if (phone) return patches;
   patches.push(
     ...edgeTufts(rand, base, "top", view, tlw + gap, w - trw - gap),
     ...edgeTufts(rand, base, "bottom", view, blw + gap, w - brw - gap),

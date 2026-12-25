@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useChristmas } from "@/lib/christmas/use-christmas";
 import { growTotal } from "@/lib/garden/animation/timing";
 import { msUntilIntroReveal } from "@/lib/intro";
 import { CountUp } from "@/components/ui/count-up";
@@ -10,6 +11,7 @@ const numberFormat = new Intl.NumberFormat("en-US");
 
 export function GardenCaption({ username, total, pending }: { username: string; total: number; pending: boolean }) {
   const [delay, setDelay] = useState<number | null>(null);
+  const christmas = useChristmas();
   useEffect(() => {
     const id = requestAnimationFrame(() => setDelay(msUntilIntroReveal()));
     return () => cancelAnimationFrame(id);
@@ -20,6 +22,7 @@ export function GardenCaption({ username, total, pending }: { username: string; 
       className={`px-4 text-center transition-[opacity,filter] duration-300 ${pending ? "opacity-40 blur-[1.5px]" : ""}`}
     >
       <h2 className="text-base font-medium tracking-tight">
+        {christmas && "Merry Christmas, "}
         <a
           href={`https://github.com/${username}`}
           target="_blank"
@@ -35,7 +38,7 @@ export function GardenCaption({ username, total, pending }: { username: string; 
         <span aria-hidden className="ml-1.5 mr-0.5">
           ·
         </span>
-        <ShareLinks username={username} total={total} />
+        <ShareLinks username={username} total={total} christmas={christmas} />
       </p>
     </footer>
   );

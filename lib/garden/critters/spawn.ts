@@ -1,7 +1,9 @@
 import type { GardenScene } from "../types";
 import { Bee } from "./bee";
 import { Butterfly } from "./butterfly";
+import { FairyLights } from "./fairy-lights";
 import { Ladybug } from "./ladybug";
+import { Robin } from "./robin";
 import type { Critter, CritterWorld, Vec } from "./types";
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
@@ -18,6 +20,12 @@ export function perchesOf(scene: GardenScene): Vec[] {
 }
 
 export function spawnCritters(scene: GardenScene, world: CritterWorld): Critter[] {
+  if (scene.christmas) {
+    const { fenceLights, treeLights } = scene.christmas;
+    const robins = clamp(Math.round(scene.geometry.cols / 12), 2, 4);
+    return [new FairyLights([...fenceLights, ...treeLights]), ...Array.from({ length: robins }, () => new Robin(world))];
+  }
+
   const flowers = scene.plants.filter((p) => p.kind === "flower").length;
   const moss = scene.plants.filter((p) => p.kind === "moss").length;
 

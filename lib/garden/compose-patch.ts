@@ -14,6 +14,8 @@ export interface PatchSpec {
   height: number;
   lobes: Lobe[];
   seed: number;
+  /** Dust the patch with snow and holly berries. */
+  snowy?: boolean;
 }
 
 const DENSITY = 1 / 26;

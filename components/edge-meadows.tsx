@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useChristmas } from "@/lib/christmas/use-christmas";
 import { layoutMeadows, type PlacedPatch } from "@/lib/garden/layout-meadows";
 import { getPatchPainter } from "@/lib/garden/render/patch-painter";
 import { msUntilIntroReveal } from "@/lib/intro";
@@ -82,11 +83,14 @@ const viewport = {
 export function EdgeMeadows() {
   const size = useSyncExternalStore(viewport.subscribe, viewport.snapshot, () => null);
 
+  const snowy = useChristmas();
+
   const patches = useMemo(() => {
     if (!size) return [];
     const [w, h] = size.split("x").map(Number);
-    return layoutMeadows(createRandom(sessionSeed()), w, h);
-  }, [size]);
+    const placed = layoutMeadows(createRandom(sessionSeed()), w, h);
+    return snowy ? placed.map((p) => ({ ...p, spec: { ...p.spec, snowy } })) : placed;
+  }, [size, snowy]);
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none">

@@ -1,18 +1,10 @@
-"use client";
+import type { ReactNode } from "react";
 
-import { useEffect, useRef, type ReactNode } from "react";
-
-export function GardenStage({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (el) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
-  }, []);
-
+/** Centers the bed at its natural width, shrinking it to fit small screens. */
+export function GardenStage({ width, children }: { width: number; children: ReactNode }) {
   return (
-    <div ref={ref} className="w-full overflow-x-auto overscroll-x-contain hidden-scroll">
-      <div className="mx-auto w-max px-4">{children}</div>
+    <div className="mx-auto w-full" style={{ maxWidth: width }}>
+      {children}
     </div>
   );
 }

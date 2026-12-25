@@ -84,16 +84,18 @@ export function GardenCanvas({ scene, calendar, pending }: Props) {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-    const cell = cellAt(scene.geometry, x, y);
+    // The bed may be displayed smaller than its natural size.
+    const scale = rect.width / width;
+    const cell = cellAt(scene.geometry, x / scale, y / scale);
     const day = cell && dayAt.get(`${cell.col}:${cell.row}`);
     setHover(day ? { day, x, y } : null);
   }
 
   return (
-    <div className="relative" style={{ width, height }}>
+    <div className="relative" style={{ aspectRatio: `${width} / ${height}` }}>
       <canvas
         ref={canvasRef}
-        style={{ width, height }}
+        className="block size-full"
         role="img"
         aria-label={calendar ? `${calendar.username}'s garden, grown from ${calendar.total} contributions` : "Bare soil"}
         onPointerMove={handlePointerMove}

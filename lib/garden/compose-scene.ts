@@ -1,4 +1,5 @@
 import type { ContributionCalendar } from "@/lib/contributions/types";
+import { composeChristmas } from "@/lib/christmas/compose-christmas";
 import { chance, count, createRandom, hashString, pick, range, type Random } from "@/lib/random";
 import { composeFences } from "./compose-fences";
 import { cellOrigin, createGeometry } from "./geometry";
@@ -54,7 +55,7 @@ function plantCell(rand: Random, profile: VegetationProfile, cell: Cell): Plant[
   return plants;
 }
 
-export function composeScene(calendar: ContributionCalendar): GardenScene {
+export function composeScene(calendar: ContributionCalendar, christmas = false): GardenScene {
   const geometry = createGeometry(Math.max(calendar.weeks, 1));
   const seed = hashString(calendar.username.toLowerCase());
   const plants: Plant[] = [];
@@ -84,7 +85,14 @@ export function composeScene(calendar: ContributionCalendar): GardenScene {
     });
   }
 
-  return { geometry, seed, plants, fences: composeFences(calendar, geometry, seed) };
+  const fences = composeFences(calendar, geometry, seed);
+  return {
+    geometry,
+    seed,
+    plants,
+    fences,
+    christmas: christmas ? composeChristmas(calendar, geometry, fences) : undefined,
+  };
 }
 
 const EMPTY_WEEKS = 53;
