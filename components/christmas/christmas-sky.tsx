@@ -5,7 +5,7 @@ import { SnowSky } from "@/lib/christmas/snow-sky";
 import { useChristmas } from "@/lib/christmas/use-christmas";
 import { prefersReducedMotion } from "@/lib/garden/animation/timing";
 
-/** Winter page colors and falling snow. */
+/** Winter page colors, a string of lights, and falling snow. */
 export function ChristmasSky() {
   const christmas = useChristmas();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -21,14 +21,18 @@ export function ChristmasSky() {
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx || prefersReducedMotion()) return;
+    if (!canvas || !ctx) return;
 
     const sky = new SnowSky(ctx);
-    const resize = () => sky.resize(canvas.clientWidth, canvas.clientHeight, Math.min(2, window.devicePixelRatio || 1));
+    const still = prefersReducedMotion();
+    const resize = () => {
+      sky.resize(canvas.clientWidth, canvas.clientHeight, Math.min(2, window.devicePixelRatio || 1));
+      if (still) sky.drawStill();
+    };
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
-    sky.start();
+    if (!still) sky.start();
     return () => {
       observer.disconnect();
       sky.stop();

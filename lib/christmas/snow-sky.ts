@@ -1,4 +1,5 @@
 import type { Ctx } from "@/lib/garden/render/types";
+import { Garland } from "./garland";
 
 interface Flake {
   x: number;
@@ -33,6 +34,7 @@ function createFlakeStamp(): HTMLCanvasElement {
 export class SnowSky {
   private flakes: Flake[] = [];
   private readonly stamp = createFlakeStamp();
+  private readonly garland = new Garland();
   private width = 0;
   private height = 0;
   private ratio = 1;
@@ -48,6 +50,7 @@ export class SnowSky {
     this.ratio = ratio;
     this.ctx.canvas.width = Math.round(width * ratio);
     this.ctx.canvas.height = Math.round(height * ratio);
+    this.garland.layout(width);
     const count = Math.min(MAX_FLAKES, Math.round((width * height) / AREA_PER_FLAKE));
     this.flakes = Array.from({ length: count }, (_, i) => this.flakes[i] ?? this.createFlake());
   }
@@ -68,6 +71,12 @@ export class SnowSky {
     cancelAnimationFrame(this.raf);
   }
 
+  /** Only the lights, without motion. */
+  drawStill() {
+    this.clear();
+    this.garland.draw(this.ctx, 0);
+  }
+
   private createFlake(): Flake {
     // Bigger flakes are closer, so they fall faster.
     const depth = Math.random() ** 2;
@@ -81,12 +90,18 @@ export class SnowSky {
     };
   }
 
-  private draw(dt: number) {
+  private clear() {
     const { ctx, ratio } = this;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, this.width, this.height);
+  }
+
+  private draw(dt: number) {
+    const { ctx } = this;
+    this.clear();
 
     ctx.globalAlpha = Math.min(1, this.time / FADE_IN_SECONDS);
+    this.garland.draw(ctx, this.time);
     for (const f of this.flakes) {
       f.y += f.fall * dt;
       f.x += Math.sin(this.time * 0.7 + f.phase) * f.sway * dt;
